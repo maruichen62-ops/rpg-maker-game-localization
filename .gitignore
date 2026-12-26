@@ -1,0 +1,18 @@
+# local models and caches
+*.gguf
+*.safetensors
+*.bin
+models/
+.cache/
+
+# local translation workspaces
+_work/
+_analysis/
+_publish/
+node_modules/
+
+# secrets
+.env
+.env.*
+*.token
+*.key
