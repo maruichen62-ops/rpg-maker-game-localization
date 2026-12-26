@@ -4,7 +4,7 @@
 
 An [Agent Skill](https://skills.sh/) that takes a coding agent through the whole job: decode the game's data, extract every display string, translate with a manual glossary + local LLM, write the text back without breaking control codes, replace the missing-glyph fonts and title art, verify the game, and leave a one-click rollback.
 
-[![skills.sh](https://skills.sh/b/maruichen62-ops/rpg-maker-game-localization)](https://skills.sh/maruichen62-ops/rpg-maker-game-localization)
+[![Agent Skill](https://img.shields.io/badge/Agent%20Skill-RPG%20Maker%20Localization-9b7cff)](https://github.com/maruichen62-ops/rpg-maker-game-localization)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![GitHub Pages](https://img.shields.io/badge/demo-landing%20page-7c3aed)](https://maruichen62-ops.github.io/rpg-maker-game-localization/)
 
