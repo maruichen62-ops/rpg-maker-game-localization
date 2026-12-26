@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0817"/>
+      <stop offset="0.55" stop-color="#17112b"/>
+      <stop offset="1" stop-color="#0a0712"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9b7cff"/>
+      <stop offset="0.55" stop-color="#ff6fb5"/>
+      <stop offset="1" stop-color="#ffd166"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.02"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.15" cy="0.1" r="0.8">
+      <stop offset="0" stop-color="#9b7cff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#9b7cff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g stroke="#ffffff" stroke-opacity="0.04">
+    <path d="M0 80H1200M0 160H1200M0 240H1200M0 320H1200M0 400H1200M0 480H1200M0 560H1200"/>
+    <path d="M80 0V630M160 0V630M240 0V630M320 0V630M400 0V630M480 0V630M560 0V630M640 0V630M720 0V630M800 0V630M880 0V630M960 0V630M1040 0V630M1120 0V630"/>
+  </g>
+
+  <rect x="64" y="58" width="470" height="38" rx="19" fill="#9b7cff" fill-opacity="0.13" stroke="#9b7cff" stroke-opacity="0.35"/>
+  <circle cx="86" cy="77" r="5" fill="#78f0b0"/>
+  <text x="102" y="83" fill="#d9ceff" font-family="ui-monospace, Consolas, monospace" font-size="16">Agent Skill · RPG Maker MZ / MV / NW.js</text>
+
+  <text x="64" y="190" fill="#f4f1ff" font-family="'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="70" font-weight="800" letter-spacing="-2">日本 RPG</text>
+  <text x="64" y="282" fill="url(#accent)" font-family="'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="70" font-weight="800" letter-spacing="-2">快速汉化</text>
+
+  <text x="64" y="348" fill="#b8b1d4" font-family="'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="24">解码数据 · 抽取文本 · 人工术语 + 本地 Sakura LLM</text>
+  <text x="64" y="386" fill="#b8b1d4" font-family="'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="24">保留控制码 · 字体/标题图 · 不动存档 · 可回滚</text>
+
+  <g transform="translate(64, 452)">
+    <rect width="250" height="96" rx="16" fill="url(#panel)" stroke="#ffffff" stroke-opacity="0.10"/>
+    <text x="22" y="42" fill="#65e6ff" font-family="ui-monospace, Consolas, monospace" font-size="30" font-weight="700">14,609</text>
+    <text x="22" y="70" fill="#8e86ad" font-family="'Microsoft YaHei', sans-serif" font-size="15">条文本 · 一次完整项目</text>
+  </g>
+  <g transform="translate(332, 452)">
+    <rect width="250" height="96" rx="16" fill="url(#panel)" stroke="#ffffff" stroke-opacity="0.10"/>
+    <text x="22" y="42" fill="#78f0b0" font-family="ui-monospace, Consolas, monospace" font-size="30" font-weight="700">0</text>
+    <text x="22" y="70" fill="#8e86ad" font-family="'Microsoft YaHei', sans-serif" font-size="15">存档文件被补丁修改</text>
+  </g>
+  <g transform="translate(600, 452)">
+    <rect width="250" height="96" rx="16" fill="url(#panel)" stroke="#ffffff" stroke-opacity="0.10"/>
+    <text x="22" y="42" fill="#ffd166" font-family="ui-monospace, Consolas, monospace" font-size="30" font-weight="700">68</text>
+    <text x="22" y="70" fill="#8e86ad" font-family="'Microsoft YaHei', sans-serif" font-size="15">个数据 / TSV 文件</text>
+  </g>
+
+  <g transform="translate(868, 58)">
+    <rect width="268" height="470" rx="24" fill="#0b0914" stroke="#ffffff" stroke-opacity="0.12"/>
+    <rect x="20" y="20" width="228" height="30" rx="8" fill="#ffffff" fill-opacity="0.04"/>
+    <circle cx="36" cy="35" r="4" fill="#5b4b7d"/>
+    <circle cx="50" cy="35" r="4" fill="#7a5f9a"/>
+    <circle cx="64" cy="35" r="4" fill="#9b7cff"/>
+    <text x="82" y="40" fill="#8e86ad" font-family="ui-monospace, Consolas, monospace" font-size="11">Game.exe</text>
+    <rect x="20" y="78" width="228" height="12" rx="4" fill="#9b7cff" fill-opacity="0.55"/>
+    <rect x="20" y="98" width="110" height="10" rx="4" fill="#9b7cff" fill-opacity="0.25"/>
+    <rect x="20" y="146" width="228" height="158" rx="16" fill="#f7f0e5"/>
+    <text x="40" y="178" fill="#1f6f5c" font-family="'Microsoft YaHei', sans-serif" font-size="14" font-weight="700">旅人</text>
+    <text x="40" y="212" fill="#2a2118" font-family="'Microsoft YaHei', sans-serif" font-size="17" font-weight="600">这座城镇的居民，</text>
+    <text x="40" y="238" fill="#2a2118" font-family="'Microsoft YaHei', sans-serif" font-size="17" font-weight="600">似乎都在等待</text>
+    <text x="40" y="264" fill="#2a2118" font-family="'Microsoft YaHei', sans-serif" font-size="17" font-weight="600">一位远道而来的客人。</text>
+    <text x="224" y="288" fill="#6a4fc7" font-family="'Microsoft YaHei', sans-serif" font-size="18">⌄</text>
+    <rect x="20" y="332" width="102" height="28" rx="14" fill="#78f0b0" fill-opacity="0.12" stroke="#78f0b0" stroke-opacity="0.3"/>
+    <text x="34" y="351" fill="#78f0b0" font-family="ui-monospace, Consolas, monospace" font-size="11">[n] ✓</text>
+    <rect x="132" y="332" width="116" height="28" rx="14" fill="#78f0b0" fill-opacity="0.12" stroke="#78f0b0" stroke-opacity="0.3"/>
+    <text x="146" y="351" fill="#78f0b0" font-family="ui-monospace, Consolas, monospace" font-size="11">save untouched</text>
+    <text x="20" y="408" fill="#8e86ad" font-family="'Microsoft YaHei', sans-serif" font-size="14">人工术语层</text>
+    <rect x="20" y="420" width="228" height="8" rx="4" fill="#ffffff" fill-opacity="0.08"/>
+    <rect x="20" y="420" width="188" height="8" rx="4" fill="#ff6fb5" fill-opacity="0.7"/>
+    <text x="20" y="450" fill="#8e86ad" font-family="'Microsoft YaHei', sans-serif" font-size="14">本地 LLM 初翻</text>
+    <rect x="20" y="462" width="228" height="8" rx="4" fill="#ffffff" fill-opacity="0.08"/>
+    <rect x="20" y="462" width="142" height="8" rx="4" fill="#65e6ff" fill-opacity="0.7"/>
+  </g>
+
+  <text x="64" y="590" fill="#8e86ad" font-family="ui-monospace, Consolas, monospace" font-size="14">github.com/maruichen62-ops/rpg-maker-game-localization</text>
+</svg>
