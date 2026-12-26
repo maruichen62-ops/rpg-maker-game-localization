@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日本 RPG 快速汉化 · RPG Maker Game Localization</title>
+  <meta name="description" content="一个面向编码 Agent 的 RPG Maker 汉化技能：解码 XOR 数据、抽取文本、人工术语 + 本地 Sakura LLM、保留控制码、替换字体和标题图，不动存档，可回滚。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="日本 RPG 快速汉化 · RPG Maker Game Localization">
+  <meta property="og:description" content="14,609 条文本、68 个文件、0 存档修改。一个可复现的 RPG Maker 汉化 Agent Skill。">
+  <meta property="og:url" content="https://maruichen62-ops.github.io/rpg-maker-game-localization/">
+  <meta property="og:image" content="https://maruichen62-ops.github.io/rpg-maker-game-localization/og.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --bg: #08070f;
+      --panel: rgba(20, 17, 35, 0.78);
+      --panel-2: rgba(28, 24, 48, 0.72);
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #f4f1ff;
+      --muted: #b8b1d4;
+      --dim: #8e86ad;
+      --violet: #9b7cff;
+      --pink: #ff6fb5;
+      --cyan: #65e6ff;
+      --green: #78f0b0;
+      --yellow: #ffd166;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: "Inter", "Noto Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: var(--sans);
+      background:
+        radial-gradient(900px 500px at 12% -10%, rgba(155, 124, 255, 0.22), transparent 60%),
+        radial-gradient(800px 500px at 92% 10%, rgba(255, 111, 181, 0.13), transparent 60%),
+        radial-gradient(700px 600px at 50% 100%, rgba(101, 230, 255, 0.08), transparent 60%),
+        var(--bg);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: linear-gradient(to bottom, black, transparent 75%);
+      z-index: 0;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; position: relative; z-index: 1; }
+
+    /* Nav */
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; padding: 22px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 10px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--violet), var(--pink));
+      color: #0b0913; font-family: var(--mono); font-weight: 900; font-size: 12px;
+      box-shadow: 0 10px 30px rgba(155, 124, 255, 0.35);
+    }
+    .nav-links { display: flex; align-items: center; gap: 26px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px;
+      background: rgba(255,255,255,0.04); color: var(--text); font-size: 13px;
+    }
+    .nav-cta:hover { border-color: rgba(155,124,255,0.6); background: rgba(155,124,255,0.12); }
+
+    /* Hero */
+    .hero {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 54px;
+      align-items: center; padding: 62px 0 78px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 12px; border: 1px solid rgba(155,124,255,0.35);
+      border-radius: 999px; background: rgba(155,124,255,0.08);
+      color: #d9ceff; font-size: 12px; font-family: var(--mono); letter-spacing: 0.02em;
+      margin-bottom: 22px;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 14px var(--green); }
+    h1 {
+      font-size: clamp(38px, 5.2vw, 68px); line-height: 1.05;
+      letter-spacing: -0.045em; margin: 0 0 22px; font-weight: 850;
+    }
+    h1 .grad {
+      background: linear-gradient(105deg, var(--violet) 0%, var(--pink) 50%, var(--yellow) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      white-space: nowrap;
+    }
+    .lede { font-size: 18px; color: var(--muted); max-width: 620px; margin: 0 0 30px; }
+    .lede strong { color: var(--text); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 26px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 12px 18px; border-radius: 12px; font-weight: 700; font-size: 14px;
+      border: 1px solid transparent; transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--violet), var(--pink));
+      color: #0b0913; box-shadow: 0 14px 34px rgba(155,124,255,0.28);
+    }
+    .btn-primary:hover { box-shadow: 0 18px 44px rgba(255,111,181,0.28); }
+    .btn-ghost { border-color: var(--line); background: rgba(255,255,255,0.04); color: var(--text); }
+    .btn-ghost:hover { border-color: rgba(155,124,255,0.55); background: rgba(155,124,255,0.10); }
+    .mini-note { color: var(--dim); font-size: 13px; margin: 0; }
+    .mini-note code { color: #d9ceff; }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px; margin-top: 34px;
+    }
+    .stat {
+      padding: 15px 16px; border: 1px solid var(--line); border-radius: 14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+    }
+    .stat b { display: block; font-size: 24px; letter-spacing: -0.03em; line-height: 1.2; }
+    .stat span { color: var(--dim); font-size: 12px; }
+    .stat:nth-child(1) b { color: var(--cyan); }
+    .stat:nth-child(2) b { color: var(--green); }
+    .stat:nth-child(3) b { color: var(--pink); }
+
+    /* Hero visual */
+    .visual {
+      position: relative; border: 1px solid var(--line); border-radius: 20px;
+      background: linear-gradient(180deg, rgba(31,26,54,0.88), rgba(12,10,22,0.92));
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+      overflow: hidden;
+      animation: float 7s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    .visual-top {
+      display: flex; align-items: center; gap: 8px; padding: 12px 16px;
+      border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.03);
+    }
+    .traffic { width: 9px; height: 9px; border-radius: 50%; background: #3d3557; }
+    .traffic:nth-child(2) { background: #5b4b7d; }
+    .traffic:nth-child(3) { background: #7a5f9a; }
+    .visual-title { margin-left: 8px; font-family: var(--mono); font-size: 11px; color: var(--dim); }
+    .game-stage {
+      position: relative; min-height: 330px; padding: 26px 26px 28px;
+      background:
+        radial-gradient(500px 220px at 80% 0%, rgba(101,230,255,0.12), transparent 70%),
+        linear-gradient(160deg, #19152d, #0d0b17 70%);
+    }
+    .pixel-line {
+      height: 10px; border-radius: 4px; margin-bottom: 8px;
+      background: linear-gradient(90deg, rgba(155,124,255,0.7), rgba(255,111,181,0.15), transparent);
+    }
+    .pixel-line.short { width: 45%; opacity: 0.5; }
+    .dialog {
+      margin-top: 46px; border: 1px solid rgba(255,255,255,0.14); border-radius: 14px;
+      background: linear-gradient(180deg, rgba(248, 241, 230, 0.97), rgba(235, 224, 208, 0.97));
+      color: #2a2118; padding: 18px 20px 20px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.6);
+      position: relative;
+    }
+    .dialog::before {
+      content: ""; position: absolute; left: 28px; top: -10px;
+      width: 18px; height: 18px; background: rgba(248,241,230,0.97);
+      transform: rotate(45deg); border-left: 1px solid rgba(255,255,255,0.14); border-top: 1px solid rgba(255,255,255,0.14);
+    }
+    .speaker {
+      display: inline-block; font-size: 12px; font-weight: 800; color: #1f6f5c;
+      border-bottom: 1px solid rgba(31,111,92,0.45); padding-bottom: 3px; margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+    .dialog p { margin: 0; font-size: 17px; line-height: 1.55; font-weight: 650; }
+    .dialog p + p { margin-top: 4px; }
+    .dialog-next { position: absolute; right: 18px; bottom: 12px; color: #6a4fc7; font-size: 18px; }
+    .visual-badges { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 16px; border-top: 1px solid var(--line); background: rgba(255,255,255,0.025); }
+    .pill {
+      font-family: var(--mono); font-size: 10.5px; color: var(--muted);
+      border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px;
+      background: rgba(255,255,255,0.03);
+    }
+    .pill.ok { color: var(--green); border-color: rgba(120,240,176,0.25); }
+    .pill.warn { color: var(--yellow); border-color: rgba(255,209,102,0.25); }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .section-head { max-width: 720px; margin-bottom: 34px; }
+    .section-kicker { color: var(--violet); font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; }
+    h2 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.12; letter-spacing: -0.035em; margin: 0 0 14px; }
+    .section-head p { color: var(--muted); margin: 0; font-size: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      border: 1px solid var(--line); border-radius: 18px; padding: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012));
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(155,124,255,0.32); }
+    .card .num { font-family: var(--mono); font-size: 12px; color: var(--violet); margin-bottom: 14px; }
+    .card h3 { font-size: 18px; margin: 0 0 9px; letter-spacing: -0.02em; }
+    .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .card .tag { display: inline-block; margin-top: 16px; font-family: var(--mono); font-size: 11px; color: var(--dim); border-top: 1px dashed var(--line); padding-top: 12px; width: 100%; }
+
+    /* Flow */
+    .flow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+    .flow-step {
+      position: relative; border: 1px solid var(--line); border-radius: 16px;
+      padding: 18px 16px; background: rgba(255,255,255,0.03); min-height: 158px;
+    }
+    .flow-step .n { font-family: var(--mono); font-size: 11px; color: var(--pink); margin-bottom: 12px; }
+    .flow-step h3 { font-size: 14px; margin: 0 0 7px; line-height: 1.3; }
+    .flow-step p { font-size: 12.5px; color: var(--dim); margin: 0; line-height: 1.5; }
+    .flow-step::after {
+      content: "→"; position: absolute; right: -10px; top: 50%; transform: translateY(-50%);
+      color: rgba(155,124,255,0.6); font-size: 14px; z-index: 2;
+    }
+    .flow-step:last-child::after { display: none; }
+
+    /* Safety */
+    .safety {
+      display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 28px; align-items: center;
+    }
+    .terminal {
+      border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+      background: #0b0914; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+    .terminal-bar { display: flex; align-items: center; gap: 8px; padding: 11px 14px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,0.035); }
+    .terminal-bar span:last-child { margin-left: 8px; font-family: var(--mono); font-size: 11px; color: var(--dim); }
+    .terminal pre {
+      margin: 0; padding: 18px 18px 20px; overflow-x: auto;
+      font-family: var(--mono); font-size: 12.5px; line-height: 1.75; color: #d9d4f4;
+    }
+    .terminal .k { color: var(--violet); }
+    .terminal .g { color: var(--green); }
+    .terminal .c { color: var(--cyan); }
+    .terminal .m { color: var(--dim); }
+    .terminal .y { color: var(--yellow); }
+    .safety-list { display: grid; gap: 12px; }
+    .safety-item {
+      display: flex; gap: 13px; align-items: flex-start; padding: 15px 17px;
+      border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,0.03);
+    }
+    .check {
+      flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%;
+      display: grid; place-items: center; background: rgba(120,240,176,0.12); color: var(--green);
+      border: 1px solid rgba(120,240,176,0.3); font-size: 12px; font-weight: 900; margin-top: 2px;
+    }
+    .safety-item b { display: block; font-size: 14.5px; margin-bottom: 2px; }
+    .safety-item span { display: block; color: var(--muted); font-size: 13.5px; }
+
+    /* Result */
+    .result-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .result {
+      padding: 24px; border-radius: 18px; border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+    }
+    .result b { display: block; font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.05em; line-height: 1.1; }
+    .result span { color: var(--muted); font-size: 13px; }
+    .result:nth-child(1) b { color: var(--cyan); }
+    .result:nth-child(2) b { color: var(--violet); }
+    .result:nth-child(3) b { color: var(--green); }
+    .result:nth-child(4) b { color: var(--yellow); }
+
+    /* Install */
+    .install {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch;
+    }
+    .install-card {
+      border: 1px solid var(--line); border-radius: 18px; padding: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+    }
+    .install-card h3 { margin: 0 0 10px; font-size: 17px; }
+    .install-card p { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+    .code-block {
+      position: relative; background: #0b0914; border: 1px solid var(--line);
+      border-radius: 12px; padding: 14px 16px; padding-right: 74px;
+      font-family: var(--mono); font-size: 12.5px; color: #d9d4f4; overflow-x: auto;
+      white-space: nowrap;
+    }
+    .copy-btn {
+      position: absolute; right: 10px; top: 9px; border: 1px solid var(--line);
+      background: rgba(255,255,255,0.06); color: var(--text); border-radius: 8px;
+      font-size: 11px; padding: 5px 9px; cursor: pointer; font-family: var(--sans);
+    }
+    .copy-btn:hover { border-color: rgba(155,124,255,0.6); background: rgba(155,124,255,0.14); }
+    .prompt-block { color: var(--muted); }
+
+    /* Limits */
+    .limits {
+      border: 1px solid rgba(255,209,102,0.22); border-radius: 18px; padding: 24px;
+      background: linear-gradient(180deg, rgba(255,209,102,0.06), rgba(255,209,102,0.015));
+    }
+    .limits h3 { margin: 0 0 12px; font-size: 17px; color: var(--yellow); }
+    .limits ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; }
+    .limits li + li { margin-top: 6px; }
+
+    /* Footer */
+    footer { padding: 38px 0 46px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; }
+    .footer-inner { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; gap: 38px; padding-top: 34px; }
+      .visual { max-width: 640px; }
+      .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .flow-step::after { display: none; }
+      .safety { grid-template-columns: 1fr; }
+      .result-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .install { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 28px, 1160px); }
+      .grid-3, .grid-2, .flow { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+      .result-grid { grid-template-columns: 1fr 1fr; }
+      h1 { font-size: 40px; }
+      .hero { padding-bottom: 48px; }
+      section { padding: 52px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#top" aria-label="RPG Maker Game Localization home">
+        <span class="brand-mark">JP→ZH</span>
+        <span>RPG Maker Localization</span>
+      </a>
+      <div class="nav-links">
+        <a href="#why">为什么快</a>
+        <a href="#flow">流程</a>
+        <a href="#safety">安全</a>
+        <a href="#install">安装</a>
+      </div>
+      <a class="nav-cta" href="https://github.com/maruichen62-ops/rpg-maker-game-localization" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </nav>
+
+    <main id="top">
+      <section class="hero">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Agent Skill · RPG Maker MZ / MV / NW.js</div>
+          <h1>把日本 RPG<br>变成中文，<br><span class="grad">快得不像传统汉化。</span></h1>
+          <p class="lede">
+            一个可复现的汉化工作流：<strong>解码游戏数据 → 抽取全部显示文本 → 人工术语 + 本地 Sakura LLM → 保留控制码回写 → 字体/标题图 → 启动验证</strong>。
+            补丁不碰存档，不改游戏逻辑，随时可回滚。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#install">开始安装 <span>→</span></a>
+            <a class="btn btn-ghost" href="https://github.com/maruichen62-ops/rpg-maker-game-localization" target="_blank" rel="noreferrer">查看源码</a>
+          </div>
+          <p class="mini-note">安装后直接说：<code>用 rpg-maker-game-localization 技能把这个游戏汉化</code></p>
+          <div class="stats">
+            <div class="stat"><b>14,609</b><span>一次真实项目的文本条目</span></div>
+            <div class="stat"><b>0</b><span>被补丁修改的存档文件</span></div>
+            <div class="stat"><b>~40 min</b><span>RTX 4060 上剧情初翻</span></div>
+          </div>
+        </div>
+
+        <div class="visual" aria-label="Illustration of a translated game dialog">
+          <div class="visual-top">
+            <span class="traffic"></span><span class="traffic"></span><span class="traffic"></span>
+            <span class="visual-title">Game.exe · 中文汉化版</span>
+          </div>
+          <div class="game-stage">
+            <div class="pixel-line"></div>
+            <div class="pixel-line short"></div>
+            <div class="dialog">
+              <div class="speaker">旅人</div>
+              <p>这座城镇的居民，似乎都在等待一位远道而来的客人。</p>
+              <p>要先去酒馆打听消息吗？</p>
+              <span class="dialog-next">⌄</span>
+            </div>
+          </div>
+          <div class="visual-badges">
+            <span class="pill ok">[n] ✓</span>
+            <span class="pill ok">\c[...] ✓</span>
+            <span class="pill ok">%1 ✓</span>
+            <span class="pill ok">{!} ✓</span>
+            <span class="pill warn">save untouched</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="why">
+        <div class="section-head">
+          <div class="section-kicker">Why it is fast</div>
+          <h2>传统汉化卡在格式，<br>它把格式变成流水线。</h2>
+          <p>不是“丢给机器翻译”，而是先读懂游戏的数据结构，再决定哪一层人工、哪一层批量、哪一层必须校验。</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="num">01 / decode</div>
+            <h3>不再猜编码</h3>
+            <p>RPG Maker MZ 的数据库和 TSV 常是 XOR <code>0x927B</code> 十六进制，地图 JSON 却是普通 UTF-8。技能先判断格式，再解码，避免把数据库当 JSON 直接写坏。</p>
+            <span class="tag">data/*.json · tsv/*.tsv · Map*.json</span>
+          </div>
+          <div class="card">
+            <div class="num">02 / translate</div>
+            <h3>人工术语 + 本地 LLM</h3>
+            <p>UI、系统、职业/技能/道具名、人名先人工统一；TSV/数据库用 Sakura 7B，地图剧情用 1.5B。术语表随请求注入，译名不飘。</p>
+            <span class="tag">glossary · Sakura 7B / 1.5B · resumable JSON</span>
+          </div>
+          <div class="card">
+            <div class="num">03 / protect</div>
+            <h3>控制码不是装饰</h3>
+            <p><code>[n]</code> 是换行，<code>\c[...]</code> 是颜色，<code>%1</code> 是变量，<code>{!}</code> / <code>{?}</code> 是消息效果。技能保留并校验它们，丢了就修，不让文本“看起来翻译了但游戏坏了”。</p>
+            <span class="tag">count &amp; diff validation</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="flow">
+        <div class="section-head">
+          <div class="section-kicker">The pipeline</div>
+          <h2>从原版到中文补丁，<br>六步可复现。</h2>
+          <p>每一步都有产物：条目表、术语表、分组、翻译 JSON、应用报告、备份、恢复脚本。</p>
+        </div>
+        <div class="flow">
+          <div class="flow-step"><div class="n">01</div><h3>识别</h3><p>确认 RPG Maker MZ/MV/NW.js、入口、数据目录、存档位置。</p></div>
+          <div class="flow-step"><div class="n">02</div><h3>解码</h3><p>XOR 0x927B 十六进制 / 普通 UTF-8；TSV 与数据库分别处理。</p></div>
+          <div class="flow-step"><div class="n">03</div><h3>抽取</h3><p>事件 401/405、数据库字段、TSV JP 列；按事件/页面分组。</p></div>
+          <div class="flow-step"><div class="n">04</div><h3>翻译</h3><p>人工术语层 + 本地 Sakura LLM；术语表、上下文、断点续跑。</p></div>
+          <div class="flow-step"><div class="n">05</div><h3>回写</h3><p>原编码、原结构、原事件；校验控制码，填补空行。</p></div>
+          <div class="flow-step"><div class="n">06</div><h3>验证</h3><p>字体、标题、窗口标题、启动截图；备份与恢复脚本。</p></div>
+        </div>
+      </section>
+
+      <section id="safety">
+        <div class="safety">
+          <div class="terminal">
+            <div class="terminal-bar">
+              <span class="traffic"></span><span class="traffic"></span><span class="traffic"></span>
+              <span>backup / restore</span>
+            </div>
+            <pre><span class="m"># 补丁只碰这些：</span>
+<span class="k">data/</span>      <span class="c">Map*.json · System.json · ...</span>
+<span class="k">tsv/</span>       <span class="c">$Line.tsv · Action.tsv · ...</span>
+<span class="k">fonts/</span>     <span class="c">missing-glyph replacement</span>
+<span class="k">img/titles1/</span> <span class="c">GF32_BG.png_</span>
+<span class="k">js/plugins/000.js</span> <span class="c">title constant</span>
+
+<span class="m"># 不碰：</span>
+<span class="y">save/</span>      <span class="c">save data is never edited</span>
+<span class="y">game logic</span> <span class="c">events · scripts · save format</span>
+
+<span class="g">✓ 68 files written · missing 0 · errors 0</span>
+<span class="g">✓ 恢复原版.bat → text/fonts/title restored</span>
+<span class="g">✓ save folder not overwritten</span></pre>
+          </div>
+          <div>
+            <div class="section-kicker">Safety model</div>
+            <h2>先保证不坏，<br>再谈翻译得多快。</h2>
+            <div class="safety-list">
+              <div class="safety-item"><div class="check">✓</div><div><b>存档零修改</b><span>不写 <code>save/</code>，不改存档序列化。测试启动时游戏自身更新的元数据，也会保留用户当前进度并另存原始备份。</span></div></div>
+              <div class="safety-item"><div class="check">✓</div><div><b>只替换显示文本</b><span>不增删、不重排事件命令；不碰启动地图、变量、开关、脚本逻辑。</span></div></div>
+              <div class="safety-item"><div class="check">✓</div><div><b>修改前备份</b><span>data、tsv、fonts、标题图、package.json、index.html、标题常量全部备份。</span></div></div>
+              <div class="safety-item"><div class="check">✓</div><div><b>可回滚</b><span><code>恢复原版.bat</code> 还原文本/字体/标题/启动配置，不覆盖存档。</span></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <div class="section-kicker">Real-world result</div>
+          <h2>不是演示数据，<br>是一次完整跑完的项目。</h2>
+          <p>一个 14,609 条文本的 RPG Maker MZ 项目：全量替换、启动验证、存档保护、恢复脚本全部交付。</p>
+        </div>
+        <div class="result-grid">
+          <div class="result"><b>14,609</b><span>条显示文本</span></div>
+          <div class="result"><b>68</b><span>个数据 / TSV 文件</span></div>
+          <div class="result"><b>0 / 0</b><span>缺失 / 错误</span></div>
+          <div class="result"><b>0</b><span>存档文件被补丁修改</span></div>
+        </div>
+      </section>
+
+      <section id="install">
+        <div class="section-head">
+          <div class="section-kicker">Install</div>
+          <h2>一行安装，<br>然后交给 Agent。</h2>
+          <p>兼容 Agent Skills 客户端。仓库同时提供中文/英文说明和 GitHub Pages 宣传页。</p>
+        </div>
+        <div class="install">
+          <div class="install-card">
+            <h3>1 · 安装技能</h3>
+            <p>通过 skills.sh 的 CLI 安装到当前 Agent。</p>
+            <div class="code-block">
+              <span id="install-cmd">npx skills add maruichen62-ops/rpg-maker-game-localization</span>
+              <button class="copy-btn" data-copy="#install-cmd">复制</button>
+            </div>
+          </div>
+          <div class="install-card">
+            <h3>2 · 对 Agent 说</h3>
+            <p>在游戏目录打开 Agent，直接描述任务即可。</p>
+            <div class="code-block prompt-block">
+              <span id="prompt-cmd">用 rpg-maker-game-localization 技能把这个游戏汉化成简体中文，不要动存档。</span>
+              <button class="copy-btn" data-copy="#prompt-cmd">复制</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="limits">
+          <h3>诚实说明 / Honest limits</h3>
+          <ul>
+            <li><strong>剧情是 AI 初翻</strong>：界面、系统、术语、人名是人工校对；大段剧情是 Sakura 本地模型初翻，长句、断行、语气可能仍有不自然或错译。</li>
+            <li><strong>不是一键 exe</strong>：它需要编码 Agent 执行流程；批量翻译需要本地 Sakura GGUF 模型和 GPU（或耐心）。</li>
+            <li><strong>部分原版英文/图片保留</strong>：标题画面的 CONTINUE / NEW GAME 等按钮图、部分英文 UI 标签、示例/调试文本可能仍是原样。</li>
+            <li><strong>只做文本层</strong>：不改游戏逻辑、存档格式、DRM，也不保证适配所有引擎或所有游戏。</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div>© 2026 maruichen62-ops · MIT License · Built for the RPG Maker community.</div>
+        <div class="footer-links">
+          <a href="https://github.com/maruichen62-ops/rpg-maker-game-localization" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://skills.sh/maruichen62-ops/rpg-maker-game-localization" target="_blank" rel="noreferrer">skills.sh</a>
+          <a href="https://github.com/maruichen62-ops/rpg-maker-game-localization/blob/main/SKILL.md" target="_blank" rel="noreferrer">SKILL.md</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', async function () {
+        var target = document.querySelector(btn.getAttribute('data-copy'));
+        if (!target) return;
+        try {
+          await navigator.clipboard.writeText(target.textContent.trim());
+          var old = btn.textContent;
+          btn.textContent = '已复制';
+          setTimeout(function () { btn.textContent = old; }, 1600);
+        } catch (e) {
+          btn.textContent = '请手动复制';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
